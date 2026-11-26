@@ -2,8 +2,15 @@
 :root{
   --red:#E31B23; --red-dk:#B5121B; --navy:#172033; --ink:#252A34; --slate:#596273;
   --line:#E7E9ED; --bg:#F7F8FA; --surface:#FFFFFF;
+  --red-ink:var(--red); --face-line:#D5D9E0; --snow:#AFC0D8;
   --s:clamp(150px,17vw,230px);
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+/* dark theme: same tokens, night palette. red-ink is a lighter red for text on dark surfaces */
+html[data-theme="dark"]{
+  --navy:#EEF1F6; --ink:#D3D9E3; --slate:#9AA3B5; --line:#283046;
+  --bg:#0C111C; --surface:#141A28; --face-line:#323B52;
+  --red-ink:#FF5A61; --snow:#FFFFFF;
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:border-box}
@@ -11,7 +18,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Gill Sans","Gil
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .wrap{max-width:1320px;margin:0 auto;padding:0 32px}
-.label{font-size:12px;font-weight:600;color:var(--red);letter-spacing:.6px;text-transform:uppercase}
+.label{font-size:12px;font-weight:600;color:var(--red-ink);letter-spacing:.6px;text-transform:uppercase}
 
 /* ---------- 1. hero ---------- */
 .hero{background:var(--surface);border-bottom:1px solid var(--line)}
@@ -29,18 +36,35 @@ button{font:inherit;color:inherit}
 .topbar .live i{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block}
 .feature{text-align:center;padding:24px 0 32px}
 .feature .event{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:14px;color:var(--navy)}
-.feature .event b{color:var(--red)}
+.feature .event b{color:var(--red-ink)}
 .skyline{display:block;width:100%;max-width:740px;height:auto;margin:18px auto 0}
 .hero h1{margin:22px auto 10px;font-size:clamp(26px,3.2vw,42px);line-height:1.15;color:var(--navy);max-width:none}
 .hero h1 .l1{display:block}
 .hero h1,.hero h1 span{text-wrap:balance}
-.hero h1 .hl{color:var(--red);display:block}
+.hero h1 .hl{color:var(--red-ink);display:block}
 .hero .sub{margin:0 auto;max-width:62ch;color:var(--slate);font-size:16px}
+
+/* theme + snow toggles */
+.toggles{display:flex;gap:8px}
+.tbtn{width:36px;height:36px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--navy);display:grid;place-items:center;cursor:pointer;transition:border-color .15s,color .15s}
+.tbtn svg{width:18px;height:18px;display:block}
+.tbtn:hover{border-color:var(--slate)}
+.tbtn[aria-pressed="true"]{border-color:var(--red-ink);color:var(--red-ink)}
+.tbtn .sun,[data-theme="dark"] .tbtn .moon{display:none}
+[data-theme="dark"] .tbtn .sun{display:block}
+.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+/* dark theme: logos are dark-on-white artwork, so they sit on a white plate;
+   the skyline is inverted into a night scene and blended into the hero */
+[data-theme="dark"] .brandbar{background:#fff;border-radius:10px;padding:2px 14px}
+[data-theme="dark"] .brandbar .sep{background:#E7E9ED}
+[data-theme="dark"] .topbar-right .db{background:#fff;border-radius:6px;padding:5px 10px;height:36px}
+[data-theme="dark"] .skyline{filter:invert(1) hue-rotate(180deg) saturate(1.2);mix-blend-mode:lighten}
 
 /* ---------- section heads ---------- */
 section.block{padding:36px 0 8px}
 .head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
-.head .num{font-size:13px;font-weight:700;color:var(--red)}
+.head .num{font-size:13px;font-weight:700;color:var(--red-ink)}
 .head h2{margin:0;font-size:22px;color:var(--navy)}
 .head p{margin:0;color:var(--slate);font-size:14px}
 
@@ -49,7 +73,7 @@ section.block{padding:36px 0 8px}
 .scene{width:calc(var(--s)*1.4);height:calc(var(--s)*1.4);display:grid;place-items:center;perspective:1400px}
 .tilt{transform:rotateX(-12deg) rotateY(18deg);transform-style:preserve-3d}
 .cube{width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;transition:transform 1.8s cubic-bezier(.2,.75,.15,1)}
-.face{position:absolute;inset:0;background:var(--surface);border:1px solid #D5D9E0;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:14px;backface-visibility:hidden}
+.face{position:absolute;inset:0;background:var(--surface);border:1px solid var(--face-line);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:14px;backface-visibility:hidden}
 .face svg{width:44%;height:auto}
 .face .fn{font-size:calc(var(--s)*.095);font-weight:700;line-height:1.15;color:var(--navy)}
 .face .fs{font-size:calc(var(--s)*.06);color:var(--slate)}
@@ -65,12 +89,12 @@ section.block{padding:36px 0 8px}
 .panel .org{font-size:14px;font-weight:600;color:var(--slate);margin-bottom:10px}
 .panel .prob{margin:0 0 14px;font-size:16px;max-width:60ch}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13px;margin-bottom:20px;max-width:70ch}
-.facts dt{color:var(--slate)} .facts dd{margin:0;color:var(--navy)} .facts dd b{color:var(--red)}
+.facts dt{color:var(--slate)} .facts dd{margin:0;color:var(--navy)} .facts dd b{color:var(--red-ink)}
 .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .roll{border:0;background:var(--red);color:#fff;font-weight:600;font-size:15px;padding:10px 24px;border-radius:6px;cursor:pointer;transition:background .15s}
 .roll:hover{background:var(--red-dk)} .roll:disabled{opacity:.6;cursor:progress}
 .pickbtn{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:9px 14px;cursor:pointer;font-size:14px;color:var(--navy)}
-.pickbtn:hover{border-color:var(--slate)} .pickbtn[aria-current="true"]{border-color:var(--red);color:var(--red)}
+.pickbtn:hover{border-color:var(--slate)} .pickbtn[aria-current="true"]{border-color:var(--red);color:var(--red-ink)}
 
 /* ---------- 3. 2x2 ---------- */
 .grid4{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -80,7 +104,7 @@ section.block{padding:36px 0 8px}
 .tech{display:flex;align-items:center;gap:10px}
 .tech img,.tech svg{width:24px;height:24px;flex:none}
 .tech b{font-size:15px;color:var(--navy)}
-.tag{font-size:13px;color:var(--red);font-weight:600;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.tag{font-size:13px;color:var(--red-ink);font-weight:600;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:4px}
 .card h4{margin:4px 0;font-size:22px;line-height:1.2;color:var(--navy)}
 .row{margin:4px 0 0;display:grid;grid-template-columns:78px 1fr;gap:12px;font-size:14px}
 .row dt{color:var(--slate);font-size:12px;padding-top:2px} .row dd{margin:0}
@@ -110,6 +134,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   .wrap{padding:0 16px}
   .brandbar{gap:10px} .brandbar .dg{height:28px} .brandbar .db{height:18px} .brandbar .sep{height:22px}
   .topbar{padding:10px 0} .topbar .live{display:none}
+  .topbar{flex-wrap:wrap;row-gap:10px} .topbar-right{margin-left:auto;gap:10px}
+  .brandbar .badge{height:40px} .topbar-right .db{height:18px}
+  [data-theme="dark"] .topbar-right .db{height:28px;padding:5px 8px}
+  .tbtn{width:32px;height:32px}
   .hero h1{font-size:26px} .hero h1 .l1{display:inline}
   .card{min-height:0} .card.empty{padding:18px 20px}
   .feature{padding:16px 0 24px} .hero .sub{font-size:15px}

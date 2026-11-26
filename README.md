@@ -11,6 +11,7 @@ index.html            Page markup (header, cube section, use-case grid)
 css/styles.css        All styling; brand colours are CSS variables in :root
 js/storylines.js      Content: industries, use cases, demo steps, industry icons
 js/app.js             Cube rotation, reveal animation, attract mode
+js/theme.js           Light/dark theme toggle and snow on/off (saved in localStorage)
 assets/img/           Diggibyte logo, Databricks logo, DALLAS skyline
 assets/icons/         Genie and Lakebase icons
 ```
